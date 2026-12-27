@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Static Bloom — Frondeur</title>
+  <meta name="description" content="Show 001 at Frondeur: Static Bloom, a first-person room grown from noise and drifting color.">
+  <meta name="theme-color" content="#050506">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <a class="room-exit" href="/">← Exit to Frondeur</a>
+
+  <div class="room-stage" id="roomStage">
+    <canvas id="roomCanvas"></canvas>
+
+    <div class="room-crosshair" id="roomCrosshair" aria-hidden="true"></div>
+    <div class="room-hint" id="roomHint">WASD to move · mouse to look · click a piece to inspect · Esc to pause</div>
+
+    <div class="room-joystick" id="roomJoystick" aria-hidden="true">
+      <div class="room-joystick-knob" id="roomJoystickKnob"></div>
+    </div>
+
+    <div class="room-inspect" id="roomInspect">
+      <div class="room-inspect-card">
+        <button class="room-inspect-close" id="roomInspectClose" type="button" aria-label="Close">✕</button>
+        <div class="room-inspect-canvas-wrap" id="roomInspectCanvasWrap"></div>
+        <div class="room-inspect-details">
+          <h2 id="roomInspectTitle"></h2>
+          <p id="roomInspectMeta"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-overlay is-visible" id="roomOverlay">
+      <h1>Static Bloom</h1>
+      <p>Twelve pieces grown from noise, hung in a room that only exists while
+        you're in it. Walk up close. Click one to look properly.</p>
+      <button class="room-enter-btn" id="roomEnterBtn" type="button">Click to enter</button>
+      <p class="room-overlay-note" id="roomOverlayNote"></p>
+    </div>
+  </div>
+
+  <script type="module" src="/shows/room-01-static-bloom/room.js"></script>
+</body>
+</html>
