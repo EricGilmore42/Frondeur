@@ -24,6 +24,8 @@ on things.
    classes in `css/style.css` (`.room-*`) if you want the same overlay /
    inspect / joystick UI for free.
 3. Add a card for it to the `.show-grid` in `index.html`.
+4. Update the title, description, canonical and `og:` tags in its `index.html`,
+   and add its URL to `sitemap.xml`.
 
 ## Running locally
 
@@ -38,4 +40,5 @@ imports in the room scripts; it needs to be served over http.
 
 ## Deploying
 
-Static site, deployed via GitHub Pages from this branch.
+Static site, deployed via GitHub Pages from this branch to
+https://frondeurgallery.com (`CNAME` sets the domain).

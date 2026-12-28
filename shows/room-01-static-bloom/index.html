@@ -5,16 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Static Bloom — Frondeur</title>
   <meta name="description" content="Show 001 at Frondeur: Static Bloom, a first-person room grown from noise and drifting color.">
+  <link rel="canonical" href="https://frondeurgallery.com/shows/room-01-static-bloom/">
+  <meta property="og:site_name" content="Frondeur">
+  <meta property="og:title" content="Static Bloom — Frondeur">
+  <meta property="og:description" content="Twelve pieces grown from noise, hung in a room you can walk through.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frondeurgallery.com/shows/room-01-static-bloom/">
+  <meta property="og:image" content="https://frondeurgallery.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frondeur — an unruly little gallery">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
   <meta name="theme-color" content="#050506">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap">
   <link rel="stylesheet" href="../../css/style.css">
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
     }
   }
   </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/PointerLockControls.js">
 </head>
 <body>
 
@@ -44,7 +62,7 @@
     <div class="room-overlay is-visible" id="roomOverlay">
       <h1>Static Bloom</h1>
       <p>Twelve pieces grown from noise, hung in a room that only exists while
-        you're in it. Walk up close. Click one to look properly.</p>
+        you're in it. Walk up close. Click or tap one to look properly.</p>
       <button class="room-enter-btn" id="roomEnterBtn" type="button">Click to enter</button>
       <p class="room-overlay-note" id="roomOverlayNote"></p>
     </div>

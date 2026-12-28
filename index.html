@@ -5,11 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Frondeur — an unruly little gallery</title>
   <meta name="description" content="Frondeur is an online gallery that builds a brand-new interactive room for every show. Walk in, look around, cause a little trouble.">
+  <link rel="canonical" href="https://frondeurgallery.com/">
+  <meta property="og:site_name" content="Frondeur">
   <meta property="og:title" content="Frondeur">
   <meta property="og:description" content="An unruly little gallery. One weird room at a time.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frondeurgallery.com/">
+  <meta property="og:image" content="https://frondeurgallery.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frondeur — an unruly little gallery">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Frondeur",
+    "alternateName": "Frondeur Gallery",
+    "url": "https://frondeurgallery.com/",
+    "description": "An online gallery that builds a brand-new interactive room for every show."
+  }
+  </script>
 </head>
 <body>
 
@@ -24,6 +47,7 @@
     </ul>
   </nav>
 
+  <main>
   <section class="hero">
     <p class="hero-eyebrow">A gallery that misbehaves</p>
     <h1 class="hero-title">Frondeur</h1>
@@ -46,7 +70,7 @@
   </section>
 
   <section class="shows" id="shows">
-    <p class="section-label">Current & upcoming</p>
+    <p class="section-label">Current &amp; upcoming</p>
     <h2 class="section-title">Pick a room. Each one's a different world.</h2>
 
     <div class="show-grid">
@@ -96,11 +120,13 @@
     </p>
   </section>
 
+  </main>
+
   <footer class="site-footer">
     <span>© Frondeur — all rights reserved</span>
     <a href="mailto:hello@frondeur.gallery">hello@frondeur.gallery</a>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

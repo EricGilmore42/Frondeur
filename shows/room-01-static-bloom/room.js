@@ -100,12 +100,14 @@ function makeBloomTexture(seed) {
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x050506, 0.028);
 
-const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(70, stage.clientWidth / stage.clientHeight, 0.1, 100);
+// Yaw before pitch, otherwise dragging to look tilts the horizon.
+camera.rotation.order = 'YXZ';
 camera.position.set(0, EYE_H, ROOM_D / 2 - 2);
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setSize(stage.clientWidth, stage.clientHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.55));
@@ -201,69 +203,72 @@ window.addEventListener('keyup', (e) => {
   if (e.code === 'KeyD' || e.code === 'ArrowRight') keys.right = false;
 });
 
-// touch joystick
+// touch: left half moves, right half looks, a quick tap anywhere inspects
+const JOY_RANGE = 40;
+const TAP_SLOP = 10;
+const TAP_MS = 350;
 let joyVec = { x: 0, y: 0 };
-let joyActive = false;
-let joyTouchId = null;
+let joyTouch = null;
+let lookTouch = null;
+
+function resetJoystick() {
+  joyTouch = null;
+  joyVec = { x: 0, y: 0 };
+  joystickKnob.style.transform = 'translate(0,0)';
+}
+
 if (touchMode) {
   joystick.classList.add('is-visible');
+  enterBtn.textContent = 'Tap to enter';
+  hint.textContent = 'Left thumb to move · drag right side to look · tap a piece to inspect';
+
   stage.addEventListener('touchstart', (e) => {
-    const t = e.changedTouches[0];
-    if (t.clientX < window.innerWidth / 2) {
-      joyActive = true;
-      joyTouchId = t.identifier;
-      joyVec = { x: 0, y: 0 };
+    for (const t of e.changedTouches) {
+      if (t.target !== canvas && !joystick.contains(t.target)) continue;
+      const touch = {
+        id: t.identifier, startX: t.clientX, startY: t.clientY,
+        x: t.clientX, y: t.clientY, time: performance.now(), moved: false,
+      };
+      if (t.clientX < window.innerWidth / 2) { if (!joyTouch) joyTouch = touch; }
+      else if (!lookTouch) lookTouch = touch;
     }
   }, { passive: true });
 
   stage.addEventListener('touchmove', (e) => {
     for (const t of e.changedTouches) {
-      if (t.identifier === joyTouchId) {
-        const rect = joystick.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        let dx = t.clientX - cx, dy = t.clientY - cy;
-        const max = 40;
-        const dist = Math.min(Math.hypot(dx, dy), max);
-        const ang = Math.atan2(dy, dx);
-        dx = Math.cos(ang) * dist; dy = Math.sin(ang) * dist;
-        joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-        joyVec = { x: dx / max, y: dy / max };
+      const touch = [joyTouch, lookTouch].find((o) => o && o.id === t.identifier);
+      if (!touch) continue;
+      const dx = t.clientX - touch.startX, dy = t.clientY - touch.startY;
+      if (Math.hypot(dx, dy) > TAP_SLOP) touch.moved = true;
+      if (touch === joyTouch) {
+        const scale = Math.min(1, JOY_RANGE / (Math.hypot(dx, dy) || 1));
+        joystickKnob.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
+        joyVec = { x: (dx * scale) / JOY_RANGE, y: (dy * scale) / JOY_RANGE };
       } else {
-        // look drag with the other finger
-        lookTouch(t);
+        camera.rotation.y -= (t.clientX - touch.x) * 0.004;
+        camera.rotation.x -= (t.clientY - touch.y) * 0.004;
+        camera.rotation.x = Math.max(-1.2, Math.min(1.2, camera.rotation.x));
       }
+      touch.x = t.clientX;
+      touch.y = t.clientY;
     }
   }, { passive: true });
 
-  stage.addEventListener('touchend', (e) => {
+  const endTouch = (e) => {
     for (const t of e.changedTouches) {
-      if (t.identifier === joyTouchId) {
-        joyActive = false;
-        joyTouchId = null;
-        joyVec = { x: 0, y: 0 };
-        joystickKnob.style.transform = 'translate(0,0)';
+      const touch = [joyTouch, lookTouch].find((o) => o && o.id === t.identifier);
+      if (!touch) continue;
+      if (touch === joyTouch) resetJoystick(); else lookTouch = null;
+      if (e.type === 'touchend' && !touch.moved && performance.now() - touch.time < TAP_MS) {
+        // Without this the browser's follow-up click lands on the inspect backdrop and closes it.
+        e.preventDefault();
+        tryInspect(t.clientX, t.clientY);
       }
-      if (t.identifier === lookTouchId) lookTouchId = null;
     }
-  }, { passive: true });
+  };
+  stage.addEventListener('touchend', endTouch, { passive: false });
+  stage.addEventListener('touchcancel', endTouch);
 }
-
-let lookTouchId = null;
-let lastLook = null;
-function lookTouch(t) {
-  if (lookTouchId === null && t.identifier !== joyTouchId) lookTouchId = t.identifier;
-  if (t.identifier !== lookTouchId) return;
-  if (lastLook) {
-    const dx = t.clientX - lastLook.x;
-    const dy = t.clientY - lastLook.y;
-    camera.rotation.y -= dx * 0.004;
-    camera.rotation.x -= dy * 0.004;
-    camera.rotation.x = Math.max(-1.2, Math.min(1.2, camera.rotation.x));
-  }
-  lastLook = { x: t.clientX, y: t.clientY };
-}
-stage.addEventListener('touchend', () => { lastLook = null; }, { passive: true });
 
 // ── enter / pointer lock flow ──
 function startExperience() {
@@ -292,8 +297,8 @@ if (touchMode) overlayNote.textContent = 'Left thumb to move · drag right side 
 const raycaster = new THREE.Raycaster();
 function tryInspect(clientX, clientY) {
   const ndc = new THREE.Vector2(
-    (clientX / window.innerWidth) * 2 - 1,
-    -(clientY / window.innerHeight) * 2 + 1
+    (clientX / stage.clientWidth) * 2 - 1,
+    -(clientY / stage.clientHeight) * 2 + 1
   );
   raycaster.setFromCamera(touchMode ? ndc : new THREE.Vector2(0, 0), camera);
   const hits = raycaster.intersectObjects(pieces);
@@ -302,17 +307,13 @@ function tryInspect(clientX, clientY) {
   }
 }
 
-canvas.addEventListener('click', () => {
+// While the pointer is locked, clicks are sent to the locked element (body), not the canvas.
+document.body.addEventListener('click', () => {
   if (!touchMode && controls.isLocked) tryInspect(window.innerWidth / 2, window.innerHeight / 2);
 });
-canvas.addEventListener('touchend', (e) => {
-  if (!touchMode) return;
-  const t = e.changedTouches[0];
-  if (t.clientX > window.innerWidth / 2 && !lastLook) {
-    tryInspect(t.clientX, t.clientY);
-  }
-}, { passive: true });
-
+canvas.addEventListener('click', () => {
+  if (!touchMode && !controls.isLocked) controls.lock();
+});
 function openInspect(piece) {
   inspectTitle.textContent = piece.title;
   inspectMeta.textContent = piece.meta;
@@ -322,8 +323,12 @@ function openInspect(piece) {
   inspect.classList.add('is-visible');
   if (!touchMode && controls.isLocked) controls.unlock();
 }
-inspectClose.addEventListener('click', () => inspect.classList.remove('is-visible'));
-inspect.addEventListener('click', (e) => { if (e.target === inspect) inspect.classList.remove('is-visible'); });
+function closeInspect() {
+  inspect.classList.remove('is-visible');
+  if (!touchMode) controls.lock();
+}
+inspectClose.addEventListener('click', closeInspect);
+inspect.addEventListener('click', (e) => { if (e.target === inspect) closeInspect(); });
 
 // ── movement + collision ──
 const velocity = new THREE.Vector3();
@@ -338,6 +343,7 @@ function clampToRoom(pos) {
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
+  if (overlay.classList.contains('is-visible') || inspect.classList.contains('is-visible')) return;
 
   let moveX = 0, moveZ = 0;
   if (keys.forward) moveZ -= 1;
@@ -348,7 +354,7 @@ function animate() {
 
   const len = Math.hypot(moveX, moveZ);
   if (len > 0.001) {
-    moveX /= len; moveZ /= len;
+    if (len > 1) { moveX /= len; moveZ /= len; }
     const obj = controls.getObject();
     const forward = new THREE.Vector3();
     camera.getWorldDirection(forward);
@@ -364,10 +370,11 @@ function animate() {
 
   renderer.render(scene, camera);
 }
+renderer.render(scene, camera);
 animate();
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = stage.clientWidth / stage.clientHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(stage.clientWidth, stage.clientHeight, false);
 });

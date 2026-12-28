@@ -1,7 +1,5 @@
 /* ───────────────────────── Frondeur — funky base ───────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
-
 :root {
   --bg: #0a0a0c;
   --bg-soft: #121214;
@@ -103,6 +101,11 @@ a { color: inherit; }
 }
 
 .nav-links a { text-decoration: none; position: relative; }
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  inset: -14px -10px;
+}
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -232,7 +235,7 @@ a { color: inherit; }
 
 .show-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 2px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -330,13 +333,21 @@ a { color: inherit; }
   text-transform: uppercase;
   color: rgba(244,241,234,0.5);
 }
-.site-footer a { text-decoration: none; }
+.site-footer a { text-decoration: none; padding: 14px 0; margin: -14px 0; }
 .site-footer a:hover { color: var(--ink); }
 
 @media (max-width: 600px) {
   .nav { padding: 18px 20px; }
-  .hero { padding: 110px 20px 60px; }
+  .hero { padding: 110px 20px 90px; }
+  .hero-title { font-size: 12vw; }
+  .hero-scroll { left: 20px; }
+  .section-title { font-size: clamp(24px, 7.5vw, 32px); }
   .shows, .about, .site-footer { padding-left: 20px; padding-right: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-title, .hero-scroll-dot, .manifesto-track { animation: none; }
 }
 
 /* ───────────────────────── Room chrome (shared by every show) ───────────────────────── */
@@ -471,6 +482,7 @@ body.room-active .grain { display: none; }
   padding: 24px;
 }
 .room-inspect.is-visible { opacity: 1; pointer-events: all; }
+body:has(.room-inspect.is-visible) .room-exit { display: none; }
 .room-inspect-card {
   position: relative;
   display: flex;
@@ -485,7 +497,8 @@ body.room-active .grain { display: none; }
 }
 .room-inspect-canvas-wrap canvas {
   display: block;
-  width: 100%;
+  width: min(100%, calc(100svh - 48px));
+  margin: 0 auto;
   height: auto;
   box-shadow: 0 20px 60px rgba(0,0,0,0.6);
 }
@@ -507,7 +520,7 @@ body.room-active .grain { display: none; }
 .room-inspect-close {
   position: absolute;
   top: -14px; right: -14px;
-  width: 36px; height: 36px;
+  width: 44px; height: 44px;
   border-radius: 50%;
   border: none;
   background: rgba(255,255,255,0.92);
@@ -517,7 +530,8 @@ body.room-active .grain { display: none; }
 }
 @media (max-width: 700px) {
   .room-inspect-card { flex-direction: column; }
-  .room-inspect-canvas-wrap { max-width: 100%; }
+  .room-inspect-canvas-wrap { flex: none; width: 100%; max-width: 100%; }
+  .room-inspect-canvas-wrap canvas { width: min(100%, 60svh); }
   .room-inspect-details { flex: none; width: 100%; text-align: center; }
   .room-inspect-close { top: 6px; right: 6px; }
 }
@@ -548,7 +562,7 @@ body.room-active .grain { display: none; }
 
 @media (max-width: 640px) {
   .room-overlay p { font-size: 12px; padding: 0 8px; }
-  .room-hint { font-size: 11px; top: 16px; max-width: 90vw; text-align: center; }
+  .room-hint { font-size: 11px; top: 76px; width: max-content; max-width: 90vw; text-align: center; }
   .room-joystick { width: 96px; height: 96px; left: 20px; bottom: 20px; }
   .room-joystick-knob { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
 }
