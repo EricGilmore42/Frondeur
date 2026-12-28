@@ -13,7 +13,8 @@ on things.
   own `index.html` and script. Rooms currently use [Three.js](https://threejs.org/)
   for a first-person walkthrough (WASD + mouse, or touch joystick + drag-to-look
   on mobile), loaded from a CDN via an import map — no build step.
-- `shows/room-01-static-bloom/` — Show 001, a room of procedurally generated
+- `open-calls/` — the open calls page.
+- `shows/room-01-static-bloom/` — not currently on show (unlinked, `noindex`): a room of procedurally generated
   "paintings."
 
 ## Adding a new show
@@ -23,9 +24,24 @@ on things.
    needs to render into its own `#roomCanvas` and reuse the shared chrome
    classes in `css/style.css` (`.room-*`) if you want the same overlay /
    inspect / joystick UI for free.
-3. Add a card for it to the `.show-grid` in `index.html`.
+3. In `index.html`, replace the "nothing on the walls" text in `#shows` with a
+   card for it:
+
+   ```html
+   <div class="show-grid">
+     <a class="show-card" style="--card-color: var(--lime);" href="shows/room-0N-name/">
+       <div class="show-index">Show 00N</div>
+       <div>
+         <h3 class="show-name">Name</h3>
+         <p class="show-desc">Description.</p>
+       </div>
+       <span class="show-cta">Walk in →</span>
+     </a>
+   </div>
+   ```
+
 4. Update the title, description, canonical and `og:` tags in its `index.html`,
-   and add its URL to `sitemap.xml`.
+   remove its `noindex` tag, and add its URL to `sitemap.xml`.
 
 ## Running locally
 
