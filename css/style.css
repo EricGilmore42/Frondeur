@@ -265,6 +265,9 @@ a { color: inherit; }
   border: 1px solid var(--line);
 }
 
+.show-grid-single { max-width: 640px; }
+.section-text + .show-grid { margin-top: 40px; }
+
 .show-card {
   position: relative;
   background: var(--bg-soft);
@@ -363,6 +366,7 @@ a { color: inherit; }
 /* ── application form ── */
 body:has(.apply) .nav { position: absolute; }
 .apply { padding: 140px 28px 100px; max-width: 696px; }
+.apply-title { margin-top: 96px; scroll-margin-top: 40px; }
 .apply-form { margin-top: 56px; }
 .apply-form[hidden], .apply-done[hidden], .artwork-preview[hidden] { display: none; }
 .apply-form fieldset {
