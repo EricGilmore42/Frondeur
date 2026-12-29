@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Life Matters: open call — Frondeur</title>
+  <meta name="description" content="Apply to Real Life Matters, an open call from Frondeur. One piece per artist, any medium, no entry fee. Closes January 17, 2027.">
+  <link rel="canonical" href="https://frondeurgallery.com/open-calls/real-life-matters/">
+  <meta property="og:site_name" content="Frondeur">
+  <meta property="og:title" content="Real Life Matters: open call — Frondeur">
+  <meta property="og:description" content="Apply to Real Life Matters, an open call from Frondeur. One piece per artist, any medium, no entry fee. Closes January 17, 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frondeurgallery.com/open-calls/real-life-matters/">
+  <meta property="og:image" content="https://frondeurgallery.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frondeur — an unruly little gallery">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="nav-mark" href="../../">FRONDEUR</a>
+    <ul class="nav-links">
+      <li><a href="../../#shows">Shows</a></li>
+      <li><a href="../" aria-current="page">Open calls</a></li>
+      <li><a href="../../#about">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="apply">
+    <p class="hero-eyebrow">Open call</p>
+    <h1 class="section-title">Real Life Matters</h1>
+    <p class="section-text">One piece per artist, by January 17, 2027. Follow <a href="https://www.instagram.com/frondeur.gallery/" target="_blank" rel="noopener">@frondeur.gallery</a>
+      on Instagram before you apply. Fields are required unless marked optional.
+      <a href="../">Read the full call</a>.</p>
+
+    <form class="apply-form" id="applyForm">
+      <fieldset>
+        <legend>About you</legend>
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" name="firstName" type="text" required autocomplete="given-name" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" name="lastName" type="text" required autocomplete="family-name" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" required autocomplete="tel" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="location">City, state / country</label>
+          <input id="location" name="location" type="text" required maxlength="150">
+        </div>
+        <div class="field">
+          <label for="website">Website <span class="optional">(optional)</span></label>
+          <input id="website" name="website" type="text" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="instagram">Instagram handle</label>
+          <input id="instagram" name="instagram" type="text" required autocapitalize="none" spellcheck="false" maxlength="60" placeholder="@yourname">
+        </div>
+        <div class="field">
+          <label for="statement">Artist statement</label>
+          <textarea id="statement" name="statement" rows="8" maxlength="3000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="bio">Short bio or exhibition history <span class="optional">(optional)</span></label>
+          <textarea id="bio" name="bio" rows="5" maxlength="3000"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your piece</legend>
+        <div class="field">
+          <label for="photo">Image of the work (JPG or PNG)</label>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <img class="artwork-preview" id="photoPreview" alt="Preview of your piece" hidden>
+        </div>
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" required maxlength="150">
+        </div>
+        <div class="field">
+          <label for="year">Year made</label>
+          <input id="year" name="year" type="text" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="A four-digit year">
+        </div>
+        <div class="field">
+          <label for="medium">Medium</label>
+          <input id="medium" name="medium" type="text" required maxlength="150" placeholder="e.g. oil on canvas">
+        </div>
+        <div class="field">
+          <label for="size">Size, or length for video and sound</label>
+          <input id="size" name="size" type="text" required maxlength="100" placeholder="e.g. 24 × 36 in">
+        </div>
+        <div class="field">
+          <label for="link">Link to video, audio or more views <span class="optional">(optional)</span></label>
+          <input id="link" name="link" type="url" maxlength="500" placeholder="https://">
+        </div>
+        <div class="field">
+          <label for="meaning">What does life mean in this piece?</label>
+          <textarea id="meaning" name="meaning" rows="5" maxlength="2000" required></textarea>
+        </div>
+      </fieldset>
+
+      <div class="honeypot" aria-hidden="true">
+        <label for="company">Leave this empty</label>
+        <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="check"><input type="checkbox" name="follows" required>
+        <span>I follow @frondeur.gallery on Instagram.</span></label>
+      <label class="check"><input type="checkbox" name="original" required>
+        <span>This piece is my own work and was not made with AI.</span></label>
+      <label class="check"><input type="checkbox" name="display" required>
+        <span>If my piece is selected, Frondeur can show it in the gallery and use it to promote the show.</span></label>
+      <label class="check"><input type="checkbox" name="consent" required>
+        <span>Frondeur can store my details and image to review my application and contact me about it.</span></label>
+
+      <button class="section-link" id="applySubmit" type="submit">Submit application</button>
+      <p class="apply-status" id="applyStatus" role="status"></p>
+    </form>
+
+    <section class="apply-done" id="applyClosed" hidden>
+      <h2 class="section-title">Applications are closed.</h2>
+      <p class="section-text">The call for Real Life Matters closed on January 17,
+        2027. The show opens online on February 1.</p>
+      <a class="section-link" href="../../">← Back to the gallery</a>
+    </section>
+
+    <section class="apply-done" id="applyDone" tabindex="-1" hidden>
+      <h2 class="section-title">Got it. Thank you.</h2>
+      <p class="section-text">Your application to Real Life Matters has been received.
+        We'll let you know on January 20 whether your work was selected.</p>
+      <a class="section-link" href="../../">← Back to the gallery</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© Frondeur — all rights reserved</span>
+    <a href="mailto:contact@frondeurgallery.com">contact@frondeurgallery.com</a>
+  </footer>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/apply.js" defer></script>
+</body>
+</html>

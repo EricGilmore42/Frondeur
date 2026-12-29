@@ -13,7 +13,9 @@ on things.
   own `index.html` and script. Rooms currently use [Three.js](https://threejs.org/)
   for a first-person walkthrough (WASD + mouse, or touch joystick + drag-to-look
   on mobile), loaded from a CDN via an import map — no build step.
-- `open-calls/` — the open calls page.
+- `open-calls/` — the open calls page, with a folder per call holding its
+  application form. `js/apply.js` posts to the Google Apps Script in
+  `apps-script/open-call.gs`, which saves to Google Sheets and Drive.
 - `shows/room-01-static-bloom/` — not currently on show (unlinked, `noindex`): a room of procedurally generated
   "paintings."
 
